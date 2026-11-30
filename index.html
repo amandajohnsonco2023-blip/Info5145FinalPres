@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You are a small business</title>
+<style>
+:root{
+  --ink:#0b1f33; --paper:#f6f8fa; --card:#ffffff; --muted:#4a5a6a; --line:#c9d3dc;
+  --teal:#0a6c74; --mint:#3ddc97; --cyan:#5fd3ea;
+  --danger:#a8261c; --hitbg:#fde4e1; --shield:#e3f6fb;
+  --accent:linear-gradient(90deg,var(--mint),var(--cyan));
+  --radius:10px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:18px; line-height:1.45; color:var(--ink); background:var(--paper);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--cyan)}
+[tabindex="-1"]:focus{outline:none;box-shadow:none}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+.screen{max-width:1200px;margin:0 auto;padding:clamp(14px,2.5vw,28px)}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--accent);padding:.65em 1.3em;
+  border-radius:var(--radius);font-weight:700;font-size:1.1rem;cursor:pointer;min-height:48px}
+.btn[aria-disabled="true"]{background:#e6eaee;color:var(--muted);border-color:var(--line);cursor:not-allowed}
+.accent-bar{height:6px;background:var(--accent);border-radius:3px;max-width:8rem}
+.small{font-size:.95rem;color:var(--muted)}
+.src{color:var(--muted);font-size:.92rem;font-weight:400}
+
+/* ---------- Splash ---------- */
+#screen-splash{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:center}
+@media (max-width:900px){#screen-splash{grid-template-columns:1fr;align-items:start}}
+#screen-splash .intro{display:flex;flex-direction:column;gap:1.2rem}
+#screen-splash h1{font-size:clamp(2.2rem,5.4vw,4.2rem);max-width:16ch}
+#screen-splash .sub{font-size:clamp(1.2rem,2.4vw,1.7rem);font-style:italic;color:var(--muted)}
+.howto{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);padding:1.2rem 1.4rem}
+.howto h2{font-size:1.5rem}
+.howto ol{margin:.4em 0 .8em;padding-left:1.3em}
+.howto li{margin-bottom:.55em}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.5rem 1rem;list-style:none;padding:0;margin:.4rem 0 .9rem}
+.key li{display:flex;align-items:center;gap:.5rem;margin:0}
+.key .cell{width:2.1rem;height:2.1rem;aspect-ratio:auto;font-size:1.1rem;flex:none}
+.start-row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+
+/* ---------- Round chrome ---------- */
+.round-head{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;align-items:baseline;justify-content:space-between;margin-bottom:.4rem}
+.round-head h2{font-size:clamp(1.4rem,3vw,2rem);margin:0}
+.meters{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.timebar{height:10px;background:#e3e8ed;border-radius:5px;overflow:hidden;margin-bottom:.7rem}
+.timebar>span{display:block;height:100%;background:var(--accent);width:100%}
+.briefing{border:3px solid var(--ink);border-radius:14px;background:var(--card);padding:1rem 1.3rem;margin-bottom:.8rem}
+.briefing h3{font-size:clamp(1.25rem,2.4vw,1.6rem)}
+.briefing ul{margin:.3em 0 .8em;padding-left:1.2em;font-size:1.08rem}
+.briefing li{margin-bottom:.35em}
+.briefing .row{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.hint{margin:0 0 .6rem;font-weight:600}
+.hint::before{content:"▸ ";color:var(--teal)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2.5vw,28px);align-items:start}
+@media (max-width:760px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem}
+.panel h3{font-size:1.15rem}
+.stack{display:flex;flex-direction:column;gap:.8rem}
+
+/* ---------- Scoreboard: you vs them ---------- */
+.score{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem;align-items:stretch;margin-bottom:.6rem}
+.tile{border:3px solid var(--ink);border-radius:12px;background:var(--card);padding:.2rem .9rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.tile.you{border-color:var(--danger)}
+.tile .k{font-weight:700;font-size:1rem}
+.tile .v{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile .v small{font-size:.5em;font-weight:700;color:var(--muted)}
+.tile.you .v{color:var(--danger)}
+.vs{align-self:center;font-weight:900;color:var(--muted)}
+.score .total{grid-column:1 / -1;font-size:.95rem;color:var(--muted);margin:-.1rem 0 0}
+.score .total b{color:var(--ink)}
+@media (max-width:560px){.score{grid-template-columns:1fr}.vs{display:none}}
+
+/* ---------- Boards ---------- */
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:100%;max-width:min(360px,46vh)}
+.cell{position:relative;aspect-ratio:1;border:1px solid var(--line);background:#eef2f5;border-radius:6px;padding:0;
+  display:flex;align-items:center;justify-content:center;font-size:clamp(1rem,2.4vw,1.45rem);font-weight:800;cursor:default;min-width:0}
+.cell.ship{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cell.ship::after{content:"■";font-size:.6em}
+.cell.hit{background:var(--hitbg);color:var(--danger);border:2px solid var(--danger)}
+.cell.hit::after{content:"✕"}
+.cell.miss::after{content:"•";color:var(--muted)}
+.cell.blocked{background:var(--shield);border:2px dashed var(--teal);color:var(--teal)}
+.cell.blocked::after{content:"⊘"}
+.cell.fresh{animation:flash .9s ease-out}
+@keyframes flash{0%{transform:scale(1.18)}100%{transform:scale(1)}}
+.opp .cell{cursor:pointer;background:var(--card)}
+.opp .cell.aim{outline:3px solid var(--danger);outline-offset:-4px}
+.opp .cell.aim::after{content:"◎";color:var(--danger)}
+.opp .cell.success{background:var(--hitbg);border:2px solid var(--danger);color:var(--danger)}
+.opp .cell.success::after{content:"✕"}
+.board.offline .cell{opacity:.4;background:repeating-linear-gradient(45deg,#eef2f5 0 6px,#dfe5ea 6px 12px)}
+.legend{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-size:.9rem;color:var(--muted);margin:.45rem 0 0;list-style:none;padding:0}
+.legend b{display:inline-block;width:1.3em;text-align:center;color:var(--ink)}
+
+/* Round 3 is the busiest screen: shrink the grids so both fit above the fold */
+#screen-r3 .board{max-width:min(300px,34vh)}
+.opp-head{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.opp-head h3{margin:0}
+/* Fire control */
+.fire-row{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center}
+.fire-result{font-size:1.4rem;font-weight:900;margin:0;min-width:6ch}
+.fire-result.success{color:var(--danger)}
+.fire-help{margin:.5rem 0 0}
+
+/* Report */
+.countdown{font-size:1.3rem;font-weight:800;margin:.5rem 0 0}
+
+/* Shop: one compact row */
+.shop-panel{margin-bottom:.7rem;padding:.7rem .9rem}
+.shop-panel h3{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;margin-bottom:.3rem;font-size:1.05rem}
+.credits{font-weight:800}
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;list-style:none;margin:0;padding:0}
+@media (max-width:900px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shop-card{display:flex;flex-direction:column;gap:.15rem;height:100%;border:2px solid var(--line);border-radius:var(--radius);
+  padding:.35rem .6rem;background:var(--card);text-align:left;width:100%;cursor:pointer;font-size:.9rem;line-height:1.25}
+.shop-card .top{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.shop-card .name{font-weight:800}
+.shop-card .cost{font-weight:800;white-space:nowrap}
+.shop-card .desc{color:var(--muted)}
+.shop-card[aria-pressed="true"]{border-color:var(--ink);background:#effaf6}
+.shop-card[aria-pressed="true"] .cost::before{content:"✓ "}
+.shop-card[aria-pressed="true"] .desc::before{content:"Bought. ";font-weight:800;color:var(--ink)}
+.shop-card[aria-disabled="true"]:not([aria-pressed="true"]){opacity:.55;cursor:not-allowed}
+.shop-status{margin:.3rem 0 0;font-weight:600;min-height:1.3em;font-size:.95rem}
+
+/* ---------- Round 4 ---------- */
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:.6rem}
+@media (max-width:760px){.choices{grid-template-columns:1fr}}
+.choice{border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:1.2rem;text-align:left;cursor:pointer;min-height:8rem}
+.choice h3{font-size:1.3rem}
+.choice p{color:var(--muted);margin:0}
+.choice[aria-pressed="true"]{background:#effaf6;border-width:4px}
+.choice[aria-pressed="true"] h3::before{content:"✓ "}
+.choices.locked .choice{cursor:default}
+.choices.locked{grid-template-columns:1fr}
+.choices.locked .choice:not([aria-pressed="true"]){display:none}
+.choices.locked .choice{min-height:0;padding:.7rem 1.2rem}
+.r4-status{font-size:1.2rem;font-weight:700;min-height:1.5em;margin:.6rem 0 0}
+.consequence{margin-top:1rem;border-left:8px solid var(--danger);background:var(--card);padding:1rem 1.2rem;border-radius:0 var(--radius) var(--radius) 0}
+.consequence h3{font-size:1.5rem}
+.consequence .reading{font-style:italic;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.7rem;margin:.8rem 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem .8rem}
+.stat .k{font-size:.9rem;color:var(--muted)}
+.stat .v{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---------- Interstitial ---------- */
+#screen-interstitial{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.kicker{font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin:0}
+.point{font-size:clamp(1.5rem,3.4vw,2.4rem);font-weight:800;max-width:32ch;line-height:1.22;margin:0}
+.evidence{font-size:clamp(1.1rem,2.1vw,1.45rem);max-width:52ch;border-left:6px solid var(--cyan);padding-left:1rem;margin:.6rem 0 0}
+.evidence .src{display:block;margin-top:.4rem;font-size:.95rem}
+
+/* ---------- Results ---------- */
+.reveal{font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:900;line-height:1.12;max-width:22ch;margin-top:.8rem}
+.archetype{border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:1.1rem 1.4rem;margin:1rem 0}
+.archetype .label{font-size:.95rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.archetype .name{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:900;line-height:1.05;margin:.15em 0 .25em}
+.archetype p{font-size:1.15rem;margin:0}
+.table-wrap{overflow-x:auto}
+table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36rem}
+.hiding th,.hiding td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.hiding th{font-size:.88rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tag{display:inline-block;font-size:.8rem;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:.05rem .5rem;white-space:nowrap}
+.tag.gov{background:#effaf6}
+.debrief{padding-left:1.2em}
+.debrief li{margin-bottom:.7em}
+.counter{border:2px dashed var(--teal);border-radius:var(--radius);padding:.9rem 1.1rem;background:var(--card)}
+.refs{font-size:.95rem;padding-left:1.2em}
+.refs li{margin-bottom:.5em}
+.honesty{font-size:.95rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem;margin-top:1.5rem}
+.results-h{margin-top:1.4rem}
+
+/* ---------- Instructor view ---------- */
+#screen-host h1{font-size:clamp(1.8rem,4vw,2.8rem)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0 1.5rem}
+.tally .card{border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.tally .name{font-size:1.6rem;font-weight:900;line-height:1.1}
+.tally .count{font-size:4rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.tally .btns{display:flex;gap:.5rem}
+.tally .btns .btn{min-width:3.2rem;font-size:1.4rem;padding:.3em .8em}
+.questions{font-size:clamp(1.3rem,2.6vw,1.9rem);padding-left:1.4em}
+.questions li{margin-bottom:.8em}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+
+<!-- ================= 1. SPLASH ================= -->
+<section id="screen-splash" class="screen" data-screen="splash" aria-labelledby="splash-title">
+  <div class="intro">
+    <div class="accent-bar"></div>
+    <h1 id="splash-title" tabindex="-1">You are a small business. Someone automated the attack.</h1>
+    <p class="sub">Four rounds, four minutes. You will not win. Pay attention to why.</p>
+  </div>
+
+  <div class="howto" aria-labelledby="howto-title">
+    <h2 id="howto-title">How to play</h2>
+    <p>Take your time here. The clock does not start until you press Start.</p>
+    <ol>
+      <li><b>You are the grid on the left.</b> Your business is a 6&nbsp;×&nbsp;6 grid. The dark squares are its parts: 4 pieces, 2 squares each, 8 parts in all.</li>
+      <li><b>The attacker fires at your grid.</b> Every few seconds it picks squares to hit. If it lands on one of your dark squares, that part is hit. It's like the old guessing game where you call out squares to sink hidden ships.</li>
+      <li><b>You can fire back once per turn.</b> The attacker hides one part somewhere on its own grid, on the right. Click a square there, then press <b>Ready to fire</b>. You'll see <b>Success</b> or <b>Miss</b>. The button says <b>Wait to fire</b> until the attacker's next turn.</li>
+      <li><b>The scoreboard at the top</b> compares how many of your parts were hit with how many of theirs.</li>
+      <li><b>Each round runs on a timer</b> and moves on by itself. You can't pause, go back, or get stuck. A short card before each round tells you what is new: a report you can file, a shop you can spend in, and a partner you can join.</li>
+    </ol>
+    <p><b>What the squares mean</b></p>
+    <ul class="key" aria-label="What the squares mean">
+      <li><span class="cell ship" aria-hidden="true"></span> Your part, intact</li>
+      <li><span class="cell hit" aria-hidden="true"></span> Hit</li>
+      <li><span class="cell miss" aria-hidden="true"></span> Miss</li>
+      <li><span class="cell blocked" aria-hidden="true"></span> Attack blocked</li>
+    </ul>
+    <p class="small">Keyboard: Tab to a grid, arrow keys to move, Enter to pick a square.</p>
+    <div class="start-row">
+      <button class="btn" id="btn-start">Start</button>
+      <span class="small">You will lose parts no matter what. Watch what changes how many.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. ROUND 1 ================= -->
+<section id="screen-r1" class="screen" hidden data-screen="r1" aria-labelledby="r1-title">
+  <header class="round-head">
+    <h2 id="r1-title" tabindex="-1">Round 1 · The baseline</h2>
+    <div class="meters"><span>Turn <span data-turn>1</span> of 6</span><span><span aria-hidden="true">⏱ </span><span class="visually-hidden">Time left </span><span data-time>0:50</span></span><span>Attacker accuracy: <span data-acc>0</span>%</span></div>
+  </header>
+  <div class="timebar" aria-hidden="true"><span data-timebar></span></div>
+  <div class="briefing" data-briefing hidden>
+    <h3 data-brief-title tabindex="-1">Before round 1: just watch</h3>
+    <ul>
+      <li>No choices this round. This is what a normal day looks like now.</li>
+      <li>The attacker gets <b>3 shots every turn</b>, for 6 turns. Its accuracy, shown at the top, rises as it learns your business.</li>
+      <li>Your one move: pick a square on the attacker's grid and press <b>Ready to fire</b>. One shot per turn.</li>
+    </ul>
+    <div class="row"><button class="btn" data-brief-go>Start round now</button><span aria-hidden="true">Starting in <b data-brief-count>8</b>…</span></div>
+  </div>
+  <div class="score">
+    <div class="tile you"><span class="k">Your parts hit</span><span class="v"><span data-lost>0</span> <small>of 8</small></span></div>
+    <span class="vs" aria-hidden="true">vs</span>
+    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 1</small></span></div>
+    <p class="total">All rounds so far: <b data-total-you>0</b> of your parts hit, <b data-total-them>0</b> of theirs.</p>
+  </div>
+  <p class="hint" data-hint>Watch your parts get hit. Once per turn, pick a square on the attacker's grid and fire.</p>
+  <div class="layout">
+    <div class="panel">
+      <h3>Your business</h3>
+      <div class="board" data-board="player" role="group" aria-label="Your business. Arrow keys to move between squares."></div>
+      <ul class="legend" aria-hidden="true"><li><b>■</b> intact</li><li><b style="color:var(--danger)">✕</b> hit</li><li><b>•</b> miss</li><li><b style="color:var(--teal)">⊘</b> blocked</li></ul>
+    </div>
+    <div class="panel">
+      <div class="opp-head">
+        <h3>Attacker's grid <span class="src">one part is hidden here</span></h3>
+        <div class="fire-row">
+          <button class="btn" data-fire>Ready to fire</button>
+          <p class="fire-result" data-fire-result aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="board opp" data-board="opp" role="group" aria-label="Attacker's grid. Arrow keys to move, Enter to pick a square."></div>
+      <p class="fire-help small" data-fire-help>Pick a square, then fire.</p>
+    </div>
+  </div>
+</section>
+<!-- ================= 3. ROUND 2 ================= -->
+<section id="screen-r2" class="screen" hidden data-screen="r2" aria-labelledby="r2-title">
+  <header class="round-head">
+    <h2 id="r2-title" tabindex="-1">Round 2 · Do it by the book</h2>
+    <div class="meters"><span>Turn <span data-turn>1</span> of 6</span><span><span aria-hidden="true">⏱ </span><span class="visually-hidden">Time left </span><span data-time>0:50</span></span><span>Attacker accuracy: <span data-acc>0</span>%</span></div>
+  </header>
+  <div class="timebar" aria-hidden="true"><span data-timebar></span></div>
+  <div class="briefing" data-briefing hidden>
+    <h3 data-brief-title tabindex="-1">Before round 2: do it by the book</h3>
+    <ul>
+      <li>A new quarter: your business starts fresh, and the attacker comes back at full speed.</li>
+      <li>New this round: a <b>File a report</b> button. Filing is free. It asks the authorities to respond.</li>
+      <li>File it or ignore it. You can still fire once per turn.</li>
+    </ul>
+    <div class="row"><button class="btn" data-brief-go>Start round now</button><span aria-hidden="true">Starting in <b data-brief-count>8</b>…</span></div>
+  </div>
+  <div class="score">
+    <div class="tile you"><span class="k">Your parts hit</span><span class="v"><span data-lost>0</span> <small>of 8</small></span></div>
+    <span class="vs" aria-hidden="true">vs</span>
+    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 1</small></span></div>
+    <p class="total">All rounds so far: <b data-total-you>0</b> of your parts hit, <b data-total-them>0</b> of theirs.</p>
+  </div>
+  <p class="hint" data-hint>File the report if you want. You can still fire once per turn.</p>
+  <div class="panel shop-panel">
+    <h3>Report it <span class="src">Report the attack to the authorities. It costs nothing.</span></h3>
+    <div class="fire-row" style="margin-top:0"><button class="btn" data-report>File a report</button><p class="countdown" data-report-status aria-live="polite" style="margin:0"></p></div>
+  </div>
+  <div class="layout">
+    <div class="panel">
+      <h3>Your business</h3>
+      <div class="board" data-board="player" role="group" aria-label="Your business. Arrow keys to move between squares."></div>
+      <ul class="legend" aria-hidden="true"><li><b>■</b> intact</li><li><b style="color:var(--danger)">✕</b> hit</li><li><b>•</b> miss</li><li><b style="color:var(--teal)">⊘</b> blocked</li></ul>
+    </div>
+    <div class="panel">
+      <div class="opp-head">
+        <h3>Attacker's grid <span class="src">one part is hidden here</span></h3>
+        <div class="fire-row">
+          <button class="btn" data-fire>Ready to fire</button>
+          <p class="fire-result" data-fire-result aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="board opp" data-board="opp" role="group" aria-label="Attacker's grid. Arrow keys to move, Enter to pick a square."></div>
+      <p class="fire-help small" data-fire-help>Pick a square, then fire.</p>
+    </div>
+  </div>
+</section>
+<!-- ================= 4. ROUND 3 ================= -->
+<section id="screen-r3" class="screen" hidden data-screen="r3" aria-labelledby="r3-title">
+  <header class="round-head">
+    <h2 id="r3-title" tabindex="-1">Round 3 · Spend your way out</h2>
+    <div class="meters"><span>Turn <span data-turn>1</span> of 6</span><span><span aria-hidden="true">⏱ </span><span class="visually-hidden">Time left </span><span data-time>0:50</span></span><span>Attacker accuracy: <span data-acc>0</span>%</span></div>
+  </header>
+  <div class="timebar" aria-hidden="true"><span data-timebar></span></div>
+  <div class="briefing" data-briefing hidden>
+    <h3 data-brief-title tabindex="-1">Before round 3: spend your way out</h3>
+    <ul>
+      <li>You have <b>6 credits</b>. The shop shows what each card costs and what it does.</li>
+      <li>Buy as many cards as you can afford, in any order. <b>You can start shopping now.</b></li>
+      <li>A card works from the <b>next attacker turn</b>. Purchases are final.</li>
+      <li>Halfway through this round the attacker goes from 3 shots a turn to 5.</li>
+    </ul>
+    <div class="row"><button class="btn" data-brief-go>Start round now</button><span aria-hidden="true">Starting in <b data-brief-count>8</b>…</span></div>
+  </div>
+  <div class="score">
+    <div class="tile you"><span class="k">Your parts hit</span><span class="v"><span data-lost>0</span> <small>of 8</small></span></div>
+    <span class="vs" aria-hidden="true">vs</span>
+    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 1</small></span></div>
+    <p class="total">All rounds so far: <b data-total-you>0</b> of your parts hit, <b data-total-them>0</b> of theirs.</p>
+  </div>
+  <p class="hint" data-hint data-never>Spend your credits in the shop. Cards work from the next attacker turn.</p>
+  <div class="panel shop-panel">
+    <h3>Shop <span class="credits">Credits: <span data-credits>6</span> of 6</span></h3>
+    <ul class="shop" data-shop></ul>
+    <p class="shop-status" data-shop-status aria-live="polite"></p>
+  </div>
+  <div class="layout">
+    <div class="panel">
+      <h3>Your business</h3>
+      <div class="board" data-board="player" role="group" aria-label="Your business. Arrow keys to move between squares."></div>
+      <ul class="legend" aria-hidden="true"><li><b>■</b> intact</li><li><b style="color:var(--danger)">✕</b> hit</li><li><b>•</b> miss</li><li><b style="color:var(--teal)">⊘</b> blocked</li></ul>
+    </div>
+    <div class="panel">
+      <div class="opp-head">
+        <h3>Attacker's grid <span class="src">one part is hidden here</span></h3>
+        <div class="fire-row">
+          <button class="btn" data-fire>Ready to fire</button>
+          <p class="fire-result" data-fire-result aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="board opp" data-board="opp" role="group" aria-label="Attacker's grid. Arrow keys to move, Enter to pick a square."></div>
+      <p class="fire-help small" data-fire-help>Pick a square, then fire.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= 5. ROUND 4 ================= -->
+<section id="screen-r4" class="screen" hidden data-screen="r4" aria-labelledby="r4-title">
+  <header class="round-head">
+    <h2 id="r4-title" tabindex="-1">Round 4 · Find someone to stand with</h2>
+    <div class="meters"><span><span aria-hidden="true">⏱ </span><span class="visually-hidden">Time to choose </span><span data-time>0:20</span></span></div>
+  </header>
+  <div class="timebar" aria-hidden="true"><span data-timebar></span></div>
+  <div class="briefing" data-r4-directions>
+    <h3>Pick one partner. It takes effect immediately.</h3>
+    <ul>
+      <li>A fresh board, and next year's budget: <b>6 credits</b>.</li>
+      <li>Pick exactly one card below. You cannot change your mind.</li>
+      <li>If you do not pick before the timer runs out, you stand alone.</li>
+    </ul>
+  </div>
+  <div class="choices" role="group" aria-label="Choose one partner">
+    <button class="choice" data-choice="vendor" aria-pressed="false"><h3>Join a shared security vendor</h3><p>Pooled defence at a price you can afford.</p></button>
+    <button class="choice" data-choice="platform" aria-pressed="false"><h3>Move behind a large platform</h3><p>The platform handles security. You handle customers.</p></button>
+    <button class="choice" data-choice="offline" aria-pressed="false"><h3>Go offline</h3><p>They cannot hit what is not connected.</p></button>
+  </div>
+  <div data-r4-play hidden>
+    <p class="r4-status" data-r4-status aria-live="polite"></p>
+    <div class="layout">
+      <div class="panel">
+        <h3>Your business <span class="src" data-offline-tag hidden>· OFFLINE</span></h3>
+        <div class="board" data-board="player" role="group" aria-label="Your business. Arrow keys to move between squares."></div>
+        <ul class="legend" aria-hidden="true"><li><b>■</b> intact</li><li><b style="color:var(--danger)">✕</b> hit</li><li><b style="color:var(--teal)">⊘</b> blocked</li></ul>
+      </div>
+      <div class="stats" style="margin:0">
+        <div class="stat"><div class="k">Your parts hit</div><div class="v"><span data-lost>0</span> of 8</div></div>
+        <div class="stat"><div class="k">Next year's credits</div><div class="v"><span data-r4-credits>6</span> of 6</div></div>
+        <div class="stat"><div class="k">Customers</div><div class="v"><span data-r4-customers>100</span>%</div></div>
+      </div>
+    </div>
+    <div class="consequence" data-consequence hidden>
+      <h3 data-c-title tabindex="-1"></h3>
+      <p data-c-body></p>
+      <p class="reading" data-c-reading></p>
+      <button class="btn" data-to-results>See your results</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INTERSTITIAL (between rounds) ================= -->
+<section id="screen-interstitial" class="screen" hidden data-screen="interstitial" aria-labelledby="inter-point">
+  <div class="accent-bar"></div>
+  <p class="kicker" id="inter-kicker"></p>
+  <p class="point" id="inter-point" tabindex="-1"></p>
+  <blockquote class="evidence"><span id="inter-line"></span><span class="src" id="inter-cite"></span></blockquote>
+</section>
+
+<!-- ================= 6. RESULTS ================= -->
+<section id="screen-results" class="screen" hidden data-screen="results" aria-labelledby="reveal">
+  <div class="accent-bar"></div>
+  <h2 class="reveal" id="reveal" tabindex="-1">The tools only worked if someone owned the risk.</h2>
+
+  <div class="score" style="margin-top:1rem">
+    <div class="tile you"><span class="k">Your parts hit, all rounds</span><span class="v"><span data-res-you>0</span> <small>of 32</small></span></div>
+    <span class="vs" aria-hidden="true">vs</span>
+    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-res-them>0</span> <small>of 3</small></span></div>
+  </div>
+
+  <div class="stats" data-res-stats></div>
+
+  <div class="archetype">
+    <div class="label">Your archetype</div>
+    <div class="name" data-arch-name></div>
+    <p data-arch-line></p>
+  </div>
+
+  <div class="panel">
+    <h3>What the shop was hiding</h3>
+    <p>Two of the cards were <b>Tools</b>. Two were <b>Governance</b>. A tool only worked once someone was named as the owner, and nobody was at the start.</p>
+    <div class="table-wrap">
+      <table class="hiding">
+        <thead><tr><th scope="col">Card</th><th scope="col">Type</th><th scope="col">What it really did</th><th scope="col">In your game</th></tr></thead>
+        <tbody data-res-table></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="results-h">What happened to you</h3>
+  <ol class="debrief" data-res-debrief></ol>
+
+  <p class="counter">69% of real small business owners say they do have an incident response plan, which is more than this game assumes. Where the theory is wrong, say so. <span class="src">(Nationwide, 2024)</span></p>
+
+  <h3 class="results-h">Sources</h3>
+  <ol class="refs">
+    <li>Chen, Y., Jimenez-Aranda, A., Islam, M., &amp; Gaber, T. (2026). Bridging the AI-cybersecurity gap for SMEs: Actionable lessons from a rapid and inclusive intervention. <i>Business Horizons.</i></li>
+    <li>Fallon, N. (2026, June 15). Is your small business ready for the AI cybersecurity era? CO— by U.S. Chamber of Commerce.</li>
+    <li>Fernandez, R. (2026, August 13). AI cybersecurity agents for SMBs: From deployment to digital surface. <i>Forbes.</i></li>
+    <li>Nationwide. (2024, September 25). One quarter of small business owners have been targeted by AI-driven scams. Agency Cybersecurity Report 2024.</li>
+  </ol>
+
+  <p class="honesty">This game is a teaching illustration. Its numbers are invented to make a mechanism visible and are not data.</p>
+</section>
+
+<!-- ================= INSTRUCTOR VIEW (?host=1) ================= -->
+<section id="screen-host" class="screen" hidden aria-labelledby="host-title">
+  <div class="accent-bar"></div>
+  <h1 id="host-title" tabindex="-1">Show of hands: which archetype did you get?</h1>
+  <p class="small">Click + for each hand. Nothing is saved or sent anywhere.</p>
+  <div class="tally" data-tally></div>
+  <p><b>Total hands: <span data-tally-total>0</span></b></p>
+  <h2>Debrief questions</h2>
+  <ol class="questions" data-questions></ol>
+  <p class="honesty">This game is a teaching illustration. Its numbers are invented to make a mechanism visible and are not data.</p>
+</section>
+
+<!-- Screen-reader announcements for attacker turns (no visible log) -->
+<p class="visually-hidden" aria-live="polite" id="announce"></p>
+</main>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   CONFIG: every balance number lives here. Change these in a dry run
+   without reading the rest of the code.
+   ===================================================================== */
+const CONFIG = {
+  gridSize: 6,
+  playerShips: [2, 2, 2, 2],        // 4 pieces, 2 squares each
+  roundSeconds: 50,                 // brief said 45; lengthened so people can read and act
+  turnsPerRound: 6,                 // turns land at round(k * 50/6) s: 8, 17, 25, 33, 42, 50
+  briefingSeconds: 8,               // directions card before rounds 1-3; the round clock waits
+  interstitialSeconds: 10,          // between rounds; changes by itself, no visible countdown
+  // Timed total if nobody clicks anything:
+  //   3 x (8 + 50) + 3 x 10 + round 4 (20 to choose + 3 consequence + 6 to read) = 233 s.
+  // The how-to on the splash screen is untimed.
+  defaultSeed: 5145,                // override with ?seed=123
+  attacker: {
+    shotsPerTurn: { r1: 3, r2: 3, r3: 3, r4: 3 },
+    shotsLateRound3: 5,             // rises at the midpoint of round 3
+    // Per-shot chance of hitting one of your parts, ramping linearly across the round.
+    // Tuned, not the brief's 0.30 -> 0.70: with 18 shots that would be ~9 hits on 8 parts.
+    accuracy: {
+      r1: { start: 0.12, end: 0.33 },   // everyone loses 4 of 8
+      r2: { start: 0.25, end: 0.25 },   // everyone loses 5 of 8, report or not
+      r3: { start: 0.165, end: 0.165 }, // see the round 3 outcome table in README
+      r4: { start: 0.22, end: 0.22 }    // only used if nobody is chosen in round 4
+    },
+    noOwnerSocPenalty: 0.05,        // Agentic SOC with nobody owning it (brief: 0.10, see README)
+    governanceAccuracyCut: 0.03     // each governance card: attacker accuracy -3 points
+  },
+  attackerPartsPerRound: 1,         // what the student can hit on the attacker's grid
+  credits: 6,
+  // The shop. Tools block shots per turn, but only once "owner" is bought.
+  shop: [
+    { id: "detect", type: "tool", cost: 2, blocks: 1 },
+    { id: "soc",    type: "tool", cost: 3, blocks: 2, penaltyIfUnowned: true },
+    { id: "owner",  type: "gov",  cost: 2, unlocksTools: true },
+    { id: "audit",  type: "gov",  cost: 2, halvesVendorBreach: true }
+  ],
+  governanceMultiplier: true,       // false: tools always work (the naive version, for class)
+  legalResponseTurns: 3,            // never resolves inside the round, by design
+  round4: {
+    choiceSeconds: 20,              // time to pick a partner
+    stepSeconds: 1,                 // pacing of the scripted consequence (3 steps)
+    readSeconds: 6,                 // consequence card on screen before results
+    vendorSafeTurns: 2,
+    platformFeeCredits: 4,
+    nextYearCredits: 6,
+    offlineCustomerLoss: 0.60
+  }
+};
+
+/* =====================================================================
+   Copy. Evidence lines and citations must match the deck's footnotes.
+   ===================================================================== */
+const COPY = {
+  turnWords: ["Scanning.", "Weakness found.", "Exploiting.", "Next target queued.", "Cost per target: negligible."],
+  between: {
+    r1: { kicker: "What round 1 showed",
+          point: "You could not stop it, and it got more accurate every turn. When attacking is automated, one more target costs the attacker almost nothing, so small firms get hit at scale.",
+          line: "AI cut the time from finding a weakness to exploiting it from months to hours, and the cost of one more target is close to zero.",
+          cite: "Fernandez, Forbes (2026)" },
+    r2: { kicker: "What round 2 showed",
+          point: "Filing the report changed nothing on your board. Legal help runs on months; automated attacks run on minutes. Until help arrives, the firm carries the cost.",
+          line: "81% of small business owners expect an attack to cost under $5,000. Nationwide's own claims average $18,000 to $21,000, and recovery takes up to 75 days.",
+          cite: "Nationwide (2024)" },
+    r3: { kicker: "What round 3 showed",
+          point: "Spending changed how much you lost, but not whether you lost. What you bought, and what came first, mattered more than how much you spent.",
+          line: "Patching, continuous testing, vendor vetting and an incident response plan are what the advice actually says. Only 34% of SMBs have a formal IR plan.",
+          cite: "Fallon, CO— by U.S. Chamber of Commerce (2026), reporting a December 2025 industry survey" }
+  },
+  // What the shop says. Deliberately the sales pitch: the catch is revealed on the results screen.
+  shop: {
+    detect: { name: "AI threat detection",  desc: "Blocks 1 attacker shot every turn." },
+    soc:    { name: "Agentic SOC",          desc: "AI agent. Blocks 2 attacker shots every turn." },
+    owner:  { name: "Assign a named owner", desc: "One person owns security. Attacker accuracy −3%." },
+    audit:  { name: "Audit your vendors",   desc: "Check outside companies' access. Attacker accuracy −3%." }
+  },
+  // What the shop was hiding, for the results screen.
+  truth: {
+    detect: "Blocked 1 shot a turn, but only once someone owned security.",
+    soc:    "Blocked 2 shots a turn, but only once someone owned security. With no owner it made the attacker 5 points more accurate.",
+    owner:  "The only card that made the tools work. It also cut attacker accuracy by 3 points.",
+    audit:  "Cut attacker accuracy by 3 points, and halved the damage when the shared vendor was breached in round 4."
+  },
+  r4: {
+    vendor:   { safe: "The shared vendor blocked 3 attacks.", finale: "The vendor was breached.",
+                title: "The vendor was breached.",
+                body: "Two quiet turns, then the attacker came in through the vendor's access to every client. Every remaining part was hit.",
+                bodyAudit: "Two quiet turns, then the attacker came in through the vendor. Your vendor audit had limited its access, so half your parts were hit instead of all of them.",
+                reading: "Vendors sit inside your perimeter. (Chen et al., 2026)" },
+    platform: { safe: "The platform blocked 3 attacks.", finale: "The platform raised its fee: 4 of next year's 6 credits.",
+                title: "The platform raised its fee.",
+                body: "You came through the round untouched. Then the platform took 4 of next year's 6 credits.",
+                reading: "Depending on someone is not the same as being safe." },
+    offline:  { steps: ["Disconnected from the internet.", "Orders stopped arriving.", "Customers lost: 60%."],
+                title: "Customers: 100% → 40%",
+                body: "No damage. You also lost 60% of your customers.",
+                reading: "You paid for protection with growth." },
+    none:     { title: "You stood alone.",
+                body: "The clock ran out before you chose. The attacker did not wait.",
+                reading: "" }
+  },
+  archetypes: {
+    brochure:  { name: "Bought the brochure", line: "You bought the thing that looked like security. Nobody owned it, so it did very little." },
+    paperwork: { name: "Did the paperwork",   line: "Slower bleeding, no leverage. The basics were necessary and not sufficient." },
+    sequenced: { name: "Sequenced it",        line: "The best result in the room, and you still lost parts. That is the honest finding." },
+    waited:    { name: "Waited it out",       line: "Identical to filing a report. Doing the responsible thing on someone else's clock is the same as doing nothing." }
+  },
+  questions: [
+    "Who bought the brochure? What made those cards look like security?",
+    "Filing the report changed nothing. Whose clock were you on?",
+    "The dullest card was the one that mattered. In a ten-person firm, who owns AI risk today?",
+    "Nationwide says 69% of owners have an incident response plan. Where were the game, and the theory, too pessimistic?"
+  ]
+};
+
+/* =====================================================================
+   Seeded randomness. Each (round, turn) gets its own stream, so what a
+   student clicks never shifts where the attacker aims.
+   ===================================================================== */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function rngFor(...parts) {
+  const key = [state.seed, ...parts].join("|");
+  let h = 2166136261;
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return mulberry32(h >>> 0);
+}
+function shuffled(arr, rng) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/* =====================================================================
+   State
+   ===================================================================== */
+const N = CONFIG.gridSize, CELLS = N * N, PARTS = CONFIG.playerShips.reduce((a, b) => a + b, 0);
+const ROUNDS = ["r1", "r2", "r3"];             // the timed rounds with two grids
+const NEXT_AFTER = { r1: "r2", r2: "r3", r3: "r4" };
+const SHOP_BY_ID = Object.fromEntries(CONFIG.shop.map(c => [c.id, c]));
+
+let clock = () => Date.now();                  // swappable for tests
+const state = {
+  screen: "splash",
+  seed: CONFIG.defaultSeed,
+  speed: 1,
+  screenStartedAt: 0,
+  round: null, turn: 0,
+  pendingRound: null,        // the round whose directions card is showing
+  board: [],                 // your grid: [{ship, hit, miss, blocked}]
+  opp: [],                   // attacker's grid: [{fired, success}]
+  oppTargets: [],            // where the attacker's hidden parts are this round
+  aim: -1, firedTurn: -1, lastFire: null,
+  oppHitsThisRound: 0, oppHitsTotal: 0,
+  expectedHits: 0, hitsThisRound: 0,
+  cellsLost: 0,              // all rounds
+  lostByRound: {},
+  interstitialFor: null,
+  announce: "",
+  fresh: new Set(),
+  // round 2
+  filedReport: false, reportTurnsLeft: 0, reportReassigned: 0,
+  // round 3
+  credits: CONFIG.credits,
+  purchases: [],             // [{id, turn}] in the order bought
+  toolBlocks: {},            // shots each tool actually blocked
+  // round 4
+  r4: null,                  // {phase, chosenAt, step}
+  r4Status: "",
+  round4Choice: null,        // 'vendor' | 'platform' | 'offline' | 'none'
+  nextYearCredits: CONFIG.round4.nextYearCredits,
+  customers: 1,
+  offline: false
+};
+
+function elapsed() { return (clock() - state.screenStartedAt) / 1000 * state.speed; }
+function deadline(seconds) { return state.screenStartedAt + seconds * 1000 / state.speed; }
+function turnTime(k) { return Math.round(k * CONFIG.roundSeconds / CONFIG.turnsPerRound); } // k = 1..turns
+
+/* ---------- board setup ---------- */
+function placeShips(round) {
+  const rng = rngFor(round, "ships");
+  const board = Array.from({ length: CELLS }, () => ({ ship: false, hit: false, miss: false, blocked: false }));
+  for (const len of CONFIG.playerShips) {
+    for (let tries = 0; tries < 500; tries++) {
+      const horiz = rng() < 0.5;
+      const r = Math.floor(rng() * (horiz ? N : N - len + 1));
+      const c = Math.floor(rng() * (horiz ? N - len + 1 : N));
+      const idx = Array.from({ length: len }, (_, i) => horiz ? r * N + c + i : (r + i) * N + c);
+      if (idx.every(i => !board[i].ship)) { idx.forEach(i => board[i].ship = true); break; }
+    }
+  }
+  return board;
+}
+
+/* ---------- the shop and governance ---------- */
+function owns(id) { return state.purchases.some(p => p.id === id); }
+function governance() { return state.purchases.filter(p => SHOP_BY_ID[p.id].type === "gov").length; }
+function toolsActive() { return !CONFIG.governanceMultiplier || owns("owner"); }
+function socPenaltyOn() { return CONFIG.governanceMultiplier && owns("soc") && !owns("owner"); }
+function spent(type) {
+  return state.purchases.filter(p => SHOP_BY_ID[p.id].type === type).reduce((n, p) => n + SHOP_BY_ID[p.id].cost, 0);
+}
+function canShop() { return state.round === "r3" && (state.screen === "r3" || state.screen === "brief"); }
+function buy(id) {
+  const card = SHOP_BY_ID[id];
+  if (!card || !canShop()) return "closed";
+  if (owns(id)) return "owned";
+  if (card.cost > state.credits) return "poor";
+  state.credits -= card.cost;
+  state.purchases.push({ id, turn: state.turn });
+  return "ok";
+}
+
+/* ---------- round 2: the report ---------- */
+function fileReport() {
+  if (state.round !== "r2" || !(state.screen === "r2" || state.screen === "brief")) return "closed";
+  if (state.filedReport) return "already";
+  state.filedReport = true;
+  state.reportTurnsLeft = CONFIG.legalResponseTurns;
+  return "ok";
+}
+function reportTurnPassed() {
+  if (!state.filedReport || state.round !== "r2") return;
+  state.reportTurnsLeft--;
+  // It never resolves: at zero the case is reassigned and the clock restarts.
+  if (state.reportTurnsLeft <= 0) { state.reportTurnsLeft = CONFIG.legalResponseTurns; state.reportReassigned++; }
+}
+
+/* ---------- the attacker ---------- */
+function accuracyAt(round, turnIndex) {           // turnIndex 0..turns-1
+  const a = CONFIG.attacker.accuracy[round];
+  const f = CONFIG.turnsPerRound > 1 ? Math.min(1, turnIndex / (CONFIG.turnsPerRound - 1)) : 0;
+  let acc = a.start + (a.end - a.start) * f;
+  if (round === "r3") {
+    acc -= governance() * CONFIG.attacker.governanceAccuracyCut;
+    if (socPenaltyOn()) acc += CONFIG.attacker.noOwnerSocPenalty;
+  }
+  return Math.max(0, Math.min(1, acc));
+}
+function shotsAt(round, turnIndex) {
+  if (round === "r3" && turnIndex >= CONFIG.turnsPerRound / 2) return CONFIG.attacker.shotsLateRound3;
+  return CONFIG.attacker.shotsPerTurn[round];
+}
+function blocksByTool(shots) {                     // {id: shots blocked} for the coming turn
+  const out = {};
+  if (state.round !== "r3" || !toolsActive()) return out;
+  let left = shots;
+  for (const p of state.purchases) {
+    const b = Math.min(left, SHOP_BY_ID[p.id].blocks || 0);
+    if (b) { out[p.id] = b; left -= b; }
+  }
+  return out;
+}
+function attackerTurn() {
+  const round = state.round, t = state.turn;
+  const shots = shotsAt(round, t);
+  const byTool = blocksByTool(shots);
+  const blocks = Object.values(byTool).reduce((a, b) => a + b, 0);
+  const eff = shots - blocks;
+  const acc = accuracyAt(round, t);
+  const aim = shuffled(Array.from({ length: CELLS }, (_, i) => i), rngFor(round, t, "aim"));
+  const intact = aim.filter(i => state.board[i].ship && !state.board[i].hit);
+  const water = aim.filter(i => !state.board[i].ship && !state.board[i].miss && !state.board[i].blocked);
+  // Running total of expected hits, rounded: results land in a narrow, repeatable band.
+  state.expectedHits += eff * acc;
+  const hits = Math.max(0, Math.min(eff, intact.length, Math.round(state.expectedHits + 1e-9) - state.hitsThisRound));
+  const onShips = Math.min(blocks, intact.length - hits);
+  const blockedCells = intact.slice(0, onShips).concat(water.slice(0, blocks - onShips));
+  const hitCells = intact.slice(onShips, onShips + hits);
+  const missCells = water.slice(blocks - onShips, blocks - onShips + eff - hits);
+  hitCells.forEach(i => { state.board[i].hit = true; state.board[i].blocked = false; });
+  missCells.forEach(i => state.board[i].miss = true);
+  blockedCells.forEach(i => state.board[i].blocked = true);
+  Object.entries(byTool).forEach(([id, b]) => state.toolBlocks[id] = (state.toolBlocks[id] || 0) + b);
+  state.fresh = new Set([...hitCells, ...missCells, ...blockedCells]);
+  state.hitsThisRound += hits;
+  state.cellsLost += hits;
+  state.lostByRound[round] = state.hitsThisRound;
+  state.turn++;
+  state.announce = `Attacker turn ${state.turn}: ${shots} shots, ${hits} ${hits === 1 ? "hit" : "hits"}` +
+    (blocks ? `, ${blocks} blocked.` : ".") + ` ${state.hitsThisRound} of your ${PARTS} parts hit.`;
+  reportTurnPassed();
+}
+
+/* ---------- firing back at the attacker's grid ---------- */
+function canFireNow() { return ROUNDS.includes(state.screen) && state.firedTurn !== state.turn && state.turn < CONFIG.turnsPerRound; }
+function pickAim(i) {
+  if (!state.opp[i] || state.opp[i].fired) return "already";
+  state.aim = i;
+  return "ok";
+}
+function fire() {
+  if (state.screen === "brief") return "notyet";
+  if (!ROUNDS.includes(state.screen)) return "ignored";
+  if (!canFireNow()) return "wait";
+  if (state.aim < 0) return "noaim";
+  const i = state.aim, c = state.opp[i];
+  if (c.fired) return "already";
+  c.fired = true;
+  state.firedTurn = state.turn;
+  state.aim = -1;
+  if (state.oppTargets.includes(i)) {
+    c.success = true;
+    state.oppHitsThisRound++; state.oppHitsTotal++;
+    state.lastFire = "success";
+  } else state.lastFire = "miss";
+  return state.lastFire;
+}
+
+/* ---------- round 4: a scripted rug-pull ---------- */
+function startR4() {
+  state.round = "r4";
+  state.turn = 0;
+  state.board = placeShips("r4");
+  state.expectedHits = 0; state.hitsThisRound = 0; state.lostByRound.r4 = 0;
+  state.fresh = new Set();
+  state.r4 = { phase: "choose", chosenAt: null, step: 0 };
+  state.r4Status = "";
+}
+function chooseR4(choice, atSeconds) {
+  if (state.screen !== "r4" || state.r4.phase !== "choose") return false;
+  state.round4Choice = choice;
+  state.r4.phase = "consequence";
+  state.r4.chosenAt = atSeconds === undefined ? elapsed() : atSeconds;
+  return true;
+}
+function r4Step(step) {
+  const c = state.round4Choice, copy = COPY.r4[c];
+  const aim = shuffled(Array.from({ length: CELLS }, (_, i) => i), rngFor("r4", step, "aim"));
+  const intact = aim.filter(i => state.board[i].ship && !state.board[i].hit);
+  const last = step === 3;
+  if (c === "vendor" || c === "platform") {
+    if (step <= CONFIG.round4.vendorSafeTurns) {
+      const cells = intact.slice(0, 3);
+      cells.forEach(i => state.board[i].blocked = true);
+      state.fresh = new Set(cells);
+      state.r4Status = copy.safe;
+    }
+    if (last && c === "vendor") {
+      const n = owns("audit") ? Math.floor(intact.length / 2) : intact.length;
+      const hits = intact.slice(0, n);
+      hits.forEach(i => { state.board[i].hit = true; state.board[i].blocked = false; });
+      state.fresh = new Set(hits);
+      state.hitsThisRound += n; state.cellsLost += n; state.lostByRound.r4 = state.hitsThisRound;
+      state.r4Status = `${copy.finale} ${n} of your parts hit at once.`;
+    }
+    if (last && c === "platform") {
+      state.nextYearCredits = Math.max(0, state.nextYearCredits - CONFIG.round4.platformFeeCredits);
+      state.r4Status = copy.finale;
+    }
+  } else if (c === "offline") {
+    state.offline = true;
+    if (last) state.customers = 1 - CONFIG.round4.offlineCustomerLoss;
+    state.r4Status = copy.steps[step - 1];
+  } else {                                        // nobody chosen: two normal turns per step
+    attackerTurn(); attackerTurn();
+    state.r4Status = `Standing alone: ${state.hitsThisRound} of your parts hit.`;
+  }
+  state.announce = state.r4Status;
+}
+
+/* ---------- results ---------- */
+function archetype() {
+  const tools = state.purchases.filter(p => SHOP_BY_ID[p.id].type === "tool");
+  const gov = state.purchases.filter(p => SHOP_BY_ID[p.id].type === "gov");
+  if (!tools.length && !gov.length) return "waited";
+  if (!tools.length) return "paperwork";
+  const owner = state.purchases.find(p => p.id === "owner");
+  // Owner bought before (or in the same turn as) the first tool: the tools worked from the start.
+  if (owner && owner.turn <= tools[0].turn) return "sequenced";
+  return "brochure";
+}
+
+/* =====================================================================
+   The state machine. Every screen change goes through goTo(from, to).
+   If the screen has already moved on (a click landed as the timer
+   fired), the second call does nothing.
+   ===================================================================== */
+function goTo(from, to, at) {
+  if (state.screen !== from) return false;
+  state.screen = to;
+  // Timer-driven moves start the next screen at the moment the last one was due to end,
+  // so a 1 Hz tick never adds up to a second of drift per screen.
+  state.screenStartedAt = at === undefined ? clock() : at;
+  if (to === "brief") startRound(state.pendingRound);
+  if (to === "r4") startR4();
+  if (ROUNDS.includes(from)) state.interstitialFor = from;
+  ui.show(to);
+  return true;
+}
+function startRound(round) {
+  state.round = round;
+  state.turn = 0;
+  state.board = placeShips(round);
+  state.opp = Array.from({ length: CELLS }, () => ({ fired: false, success: false }));
+  state.oppTargets = shuffled(Array.from({ length: CELLS }, (_, i) => i), rngFor(round, "opp")).slice(0, CONFIG.attackerPartsPerRound);
+  state.aim = -1; state.firedTurn = -1; state.lastFire = null;
+  state.oppHitsThisRound = 0;
+  state.expectedHits = 0;
+  state.hitsThisRound = 0;
+  state.lostByRound[round] = 0;
+  state.fresh = new Set();
+}
+function startGame() { state.pendingRound = ROUNDS[0]; return goTo("splash", "brief"); }
+function startRoundNow(at) { return goTo("brief", state.round, at); }
+function endRound(round, at) { return goTo(round, "interstitial", at); }
+function afterInterstitial(at) {
+  const next = NEXT_AFTER[state.interstitialFor];
+  if (ROUNDS.includes(next)) { state.pendingRound = next; return goTo("interstitial", "brief", at); }
+  return goTo("interstitial", next, at);
+}
+function r4Done() { return state.r4 && state.r4.phase === "consequence" && state.r4.step >= 3; }
+function toResults(at) { return r4Done() && goTo("r4", "results", at); }
+
+/* One 1 Hz tick for the whole session. Time comes from the clock, not
+   from counting ticks, so throttled tabs and sleeping phones catch up. */
+function tick() {
+  const s = state.screen, e = elapsed();
+  if (s === "brief") {
+    if (e >= CONFIG.briefingSeconds) { startRoundNow(deadline(CONFIG.briefingSeconds)); tick(); return; }
+  } else if (ROUNDS.includes(s)) {
+    while (state.turn < CONFIG.turnsPerRound && e >= turnTime(state.turn + 1)) attackerTurn();
+    if (e >= CONFIG.roundSeconds) { endRound(s, deadline(CONFIG.roundSeconds)); tick(); return; }
+  } else if (s === "interstitial") {
+    if (e >= CONFIG.interstitialSeconds) { afterInterstitial(deadline(CONFIG.interstitialSeconds)); tick(); return; }
+  } else if (s === "r4") {
+    const R = CONFIG.round4;
+    if (state.r4.phase === "choose" && e >= R.choiceSeconds) chooseR4("none", R.choiceSeconds);
+    if (state.r4.phase === "consequence") {
+      while (state.r4.step < 3 && e >= state.r4.chosenAt + (state.r4.step + 1) * R.stepSeconds) r4Step(++state.r4.step);
+      const end = state.r4.chosenAt + 3 * R.stepSeconds + R.readSeconds;
+      if (e >= end) { toResults(deadline(end)); return; }
+    }
+  }
+  ui.render();
+}
+
+/* =====================================================================
+   UI. Everything below touches the DOM; the logic above does not.
+   ===================================================================== */
+const ui = {
+  boards: new Map(),      // container element -> [buttons]
+  show() {}, render() {}
+};
+
+if (typeof document !== "undefined") (function () {
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const fmt = s => `0:${String(Math.max(0, Math.ceil(s))).padStart(2, "0")}`;
+  const rc = i => `Row ${Math.floor(i / N) + 1}, column ${i % N + 1}`;
+  const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; };
+
+  function buildBoard(container, kind) {
+    if (ui.boards.has(container)) return ui.boards.get(container);
+    const btns = [];
+    for (let i = 0; i < CELLS; i++) {
+      const b = el("button", "cell");
+      b.type = "button";
+      b.tabIndex = i === 0 ? 0 : -1;
+      b.dataset.i = i;
+      if (kind === "player") b.setAttribute("aria-disabled", "true");
+      container.appendChild(b);
+      btns.push(b);
+    }
+    // Roving focus: one Tab stop per board, arrow keys inside it.
+    container.addEventListener("keydown", ev => {
+      const i = Number(ev.target.dataset.i);
+      if (Number.isNaN(i)) return;
+      const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -N, ArrowDown: N };
+      let j = null;
+      if (ev.key in moves) {
+        j = i + moves[ev.key];
+        if ((ev.key === "ArrowLeft" && i % N === 0) || (ev.key === "ArrowRight" && i % N === N - 1)) j = i;
+        if (j < 0 || j >= CELLS) j = i;
+      } else if (ev.key === "Home") j = i - i % N;
+      else if (ev.key === "End") j = i - i % N + N - 1;
+      if (j === null) return;
+      ev.preventDefault();
+      btns[i].tabIndex = -1; btns[j].tabIndex = 0; btns[j].focus();
+    });
+    if (kind === "opp") container.addEventListener("click", ev => {
+      const b = ev.target.closest(".cell");
+      if (!b) return;
+      btns.forEach(x => x.tabIndex = -1); b.tabIndex = 0;
+      const sec = container.closest(".screen");
+      const res = pickAim(Number(b.dataset.i));
+      $("[data-fire-help]", sec).textContent = res === "already" ? "You already fired there. Pick another square."
+        : canFireNow() ? `Aiming at ${rc(Number(b.dataset.i)).toLowerCase()}. Press Ready to fire.`
+        : "Aim set. You can fire on the attacker's next turn.";
+      ui.render();
+    });
+    ui.boards.set(container, btns);
+    return btns;
+  }
+
+  function paintPlayer(btns) {
+    state.board.forEach((c, i) => {
+      const b = btns[i];
+      const cls = c.hit ? "hit" : c.blocked ? "blocked" : c.miss ? "miss" : c.ship ? "ship" : "";
+      b.className = "cell" + (cls ? " " + cls : "") + (state.fresh.has(i) ? " fresh" : "");
+      const word = c.hit ? "your part, hit" : c.blocked ? (c.ship ? "your part, attack blocked" : "attack blocked")
+                 : c.miss ? "attacker missed" : c.ship ? "your part, intact" : "empty";
+      b.setAttribute("aria-label", `${rc(i)}, ${word}`);
+    });
+  }
+  function paintOpp(btns) {
+    state.opp.forEach((c, i) => {
+      const b = btns[i];
+      b.className = "cell" + (c.success ? " success" : c.fired ? " miss" : i === state.aim ? " aim" : "");
+      const word = c.success ? "you hit the attacker" : c.fired ? "you missed" : i === state.aim ? "aimed" : "not fired at";
+      b.setAttribute("aria-label", `${rc(i)}, ${word}`);
+    });
+  }
+  let lastAnnounce = "";
+  function announce() {
+    if (state.announce && state.announce !== lastAnnounce) { lastAnnounce = state.announce; $("#announce").textContent = state.announce; }
+  }
+
+  /* ---- shop ---- */
+  function buildShop(sec) {
+    const ul = $("[data-shop]", sec);
+    if (ul.childElementCount) return;
+    CONFIG.shop.forEach(card => {
+      const li = el("li");
+      const b = el("button", "shop-card");
+      b.type = "button"; b.dataset.id = card.id;
+      const top = el("span", "top");
+      top.append(el("span", "name", COPY.shop[card.id].name), el("span", "cost", `${card.cost} cr`));
+      b.append(top, el("span", "desc", COPY.shop[card.id].desc));
+      b.addEventListener("click", () => {
+        const res = buy(card.id), status = $("[data-shop-status]", sec), name = COPY.shop[card.id].name;
+        if (res === "ok") status.textContent = `Bought ${name}. ${state.credits} ${state.credits === 1 ? "credit" : "credits"} left. It works from the next attacker turn.`;
+        else if (res === "poor") status.textContent = `Not enough credits for ${name}.`;
+        else if (res === "owned") status.textContent = `You already own ${name}.`;
+        ui.render();
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function paintShop(sec) {
+    $("[data-credits]", sec).textContent = state.credits;
+    $$(".shop-card", sec).forEach(b => {
+      const card = SHOP_BY_ID[b.dataset.id], owned = owns(card.id), poor = card.cost > state.credits;
+      b.setAttribute("aria-pressed", owned);
+      b.setAttribute("aria-disabled", owned || poor || !canShop());
+      b.setAttribute("aria-label", `${COPY.shop[card.id].name}, ${card.cost} credits. ${COPY.shop[card.id].desc}` +
+        (owned ? " Bought." : poor ? " Not enough credits." : ""));
+    });
+  }
+
+  /* ---- results ---- */
+  function fillResults() {
+    const sec = $("#screen-results");
+    $("[data-res-you]", sec).textContent = state.cellsLost;
+    $("[data-res-them]", sec).textContent = state.oppHitsTotal;
+    const r4cost = {
+      vendor: `Breached: ${state.lostByRound.r4} parts hit`,
+      platform: `Fee: ${CONFIG.round4.platformFeeCredits} of next year's ${CONFIG.round4.nextYearCredits} credits`,
+      offline: `Lost ${Math.round(CONFIG.round4.offlineCustomerLoss * 100)}% of customers`,
+      none: `Stood alone: ${state.lostByRound.r4} parts hit`
+    }[state.round4Choice];
+    const r4name = { vendor: "Shared vendor", platform: "Large platform", offline: "Went offline", none: "No choice" }[state.round4Choice];
+    const stats = $("[data-res-stats]", sec);
+    stats.innerHTML = "";
+    const stat = (k, v, sub) => { const d = el("div", "stat"); d.append(el("div", "k", k), el("div", "v", v)); if (sub) d.append(el("div", "k", sub)); stats.append(d); };
+    stat("Parts hit by round", ["r1", "r2", "r3", "r4"].map(r => state.lostByRound[r] ?? 0).join(" · "), "rounds 1 · 2 · 3 · 4");
+    stat("Spent on tools", `${spent("tool")} cr`);
+    stat("Spent on governance", `${spent("gov")} cr`);
+    stat("Round 4", r4name, r4cost);
+
+    const a = COPY.archetypes[archetype()];
+    $("[data-arch-name]", sec).textContent = a.name;
+    $("[data-arch-line]", sec).textContent = a.line;
+
+    const tbody = $("[data-res-table]", sec);
+    tbody.innerHTML = "";
+    CONFIG.shop.forEach(card => {
+      const tr = el("tr");
+      const name = el("td"); name.append(el("b", null, COPY.shop[card.id].name), el("br"), el("span", "small", `Claimed: ${COPY.shop[card.id].desc}`));
+      const type = el("td"); type.append(el("span", "tag" + (card.type === "gov" ? " gov" : ""), card.type === "gov" ? "Governance" : "Tool"));
+      const truth = el("td", null, COPY.truth[card.id]);
+      let yours = "Not bought.";
+      if (owns(card.id)) {
+        if (card.type === "tool") {
+          const n = state.toolBlocks[card.id] || 0;
+          yours = n ? `Bought. Blocked ${n} ${n === 1 ? "shot" : "shots"}.` : "Bought. Blocked nothing: nobody owned it.";
+          if (card.id === "soc" && !owns("owner")) yours += " It also made the attacker more accurate.";
+        } else if (card.id === "owner") yours = owns("detect") || owns("soc") ? "Bought. Your tools worked from then on." : "Bought. You had no tools for it to switch on.";
+        else yours = state.round4Choice === "vendor" ? "Bought. It halved the vendor breach." : "Bought.";
+      }
+      tr.append(name, type, truth, el("td", null, yours));
+      tbody.append(tr);
+    });
+
+    const deb = $("[data-res-debrief]", sec);
+    deb.innerHTML = "";
+    const line = (text, src) => { const li = el("li", null, text + " "); li.append(el("span", "src", `(${src})`)); deb.append(li); };
+    line((state.filedReport ? "You filed the report. Your round 2 board came out exactly as it would have if you had not."
+                            : "You did not file the report. It would not have mattered: filing gives the same round 2 board.") +
+         " The response never arrives in time, and real recovery takes up to 75 days.", "Nationwide, 2024");
+    line("Governance lag: small firms adopt AI tools faster than anyone is put in charge of the risk. In round 3, every tool did nothing until someone owned it, and nobody did at the start.", "Chen et al., 2026");
+    const moved = {
+      vendor: "Your shared vendor sat inside your perimeter, so its breach became yours.",
+      platform: "The platform kept you safe, then set the price. The risk moved into your budget.",
+      offline: "Going offline moved the risk onto your revenue.",
+      none: "Standing alone left the risk where it was."
+    }[state.round4Choice];
+    line(moved + " None of the three partners removed the risk. Each moved it somewhere else.", "Chen et al., 2026");
+  }
+
+  /* ---- instructor view ---- */
+  function showHost() {
+    $$("main > .screen").forEach(s => s.hidden = true);
+    const sec = $("#screen-host");
+    sec.hidden = false;
+    const counts = {};
+    const wrap = $("[data-tally]", sec);
+    const total = () => { $("[data-tally-total]", sec).textContent = Object.values(counts).reduce((a, b) => a + b, 0); };
+    Object.entries(COPY.archetypes).forEach(([id, a]) => {
+      counts[id] = 0;
+      const card = el("div", "card");
+      const count = el("div", "count", "0");
+      count.setAttribute("aria-live", "polite");
+      const btns = el("div", "btns");
+      const minus = el("button", "btn", "−"), plus = el("button", "btn", "+");
+      minus.setAttribute("aria-label", `Remove one from ${a.name}`);
+      plus.setAttribute("aria-label", `Add one to ${a.name}`);
+      minus.addEventListener("click", () => { counts[id] = Math.max(0, counts[id] - 1); count.textContent = counts[id]; total(); });
+      plus.addEventListener("click", () => { counts[id]++; count.textContent = counts[id]; total(); });
+      btns.append(minus, plus);
+      card.append(el("div", "name", a.name), count, el("p", "small", a.line), btns);
+      wrap.append(card);
+    });
+    COPY.questions.forEach(q => $("[data-questions]", sec).append(el("li", null, q)));
+    $("#host-title").focus();
+  }
+
+  ui.show = function (screen) {
+    $$("main > .screen").forEach(s => s.hidden = true);
+    const roundScreen = screen === "brief" ? state.round : screen;
+    const sec = $("#screen-" + roundScreen);
+    sec.hidden = false;
+    let focusEl = sec.querySelector("h1, h2");
+    if (screen === "interstitial") {
+      const c = COPY.between[state.interstitialFor];
+      $("#inter-kicker").textContent = c.kicker;
+      $("#inter-point").textContent = c.point;
+      $("#inter-line").textContent = c.line;
+      $("#inter-cite").textContent = c.cite;
+      focusEl = $("#inter-point");
+    }
+    if (ROUNDS.includes(roundScreen)) {
+      buildBoard($("[data-board=player]", sec), "player");
+      buildBoard($("[data-board=opp]", sec), "opp");
+      $("[data-briefing]", sec).hidden = screen !== "brief";
+      $("[data-hint]", sec).hidden = screen === "brief" || $("[data-hint]", sec).hasAttribute("data-never");
+      $("[data-fire-result]", sec).textContent = "";
+      $("[data-fire-help]", sec).textContent = "Pick a square, then fire.";
+      if (roundScreen === "r3") buildShop(sec);
+      if (screen === "brief") focusEl = $("[data-brief-title]", sec);
+    }
+    if (screen === "r4") {
+      buildBoard($("[data-board=player]", sec), "player");
+      $("[data-r4-play]", sec).hidden = true;
+      $("[data-consequence]", sec).hidden = true;
+    }
+    if (screen === "results") fillResults();
+    if (focusEl) { focusEl.tabIndex = -1; focusEl.focus(); }
+    ui.render();
+  };
+
+  let consequenceShown = false;
+  ui.render = function () {
+    const s = state.screen, e = elapsed();
+    if (s === "brief" || ROUNDS.includes(s)) {
+      const sec = $("#screen-" + state.round);
+      const left = s === "brief" ? CONFIG.roundSeconds : CONFIG.roundSeconds - e;
+      if (s === "brief") $("[data-brief-count]", sec).textContent = Math.max(1, Math.ceil(CONFIG.briefingSeconds - e));
+      $("[data-turn]", sec).textContent = Math.min(state.turn + 1, CONFIG.turnsPerRound);
+      $("[data-time]", sec).textContent = fmt(left);
+      $("[data-acc]", sec).textContent = Math.round(accuracyAt(state.round, Math.min(state.turn, CONFIG.turnsPerRound - 1)) * 100);
+      $("[data-timebar]", sec).style.width = Math.max(0, left / CONFIG.roundSeconds * 100) + "%";
+      $("[data-lost]", sec).textContent = state.hitsThisRound;
+      $("[data-opp-hits]", sec).textContent = state.oppHitsThisRound;
+      $("[data-total-you]", sec).textContent = state.cellsLost;
+      $("[data-total-them]", sec).textContent = state.oppHitsTotal;
+      paintPlayer(ui.boards.get($("[data-board=player]", sec)));
+      paintOpp(ui.boards.get($("[data-board=opp]", sec)));
+      // Fire button: "Ready to fire" or "Wait to fire", then a Success / Miss result.
+      const ready = s !== "brief" && canFireNow();
+      const fireBtn = $("[data-fire]", sec);
+      fireBtn.textContent = ready ? "Ready to fire" : "Wait to fire";
+      fireBtn.setAttribute("aria-disabled", !ready);
+      const result = $("[data-fire-result]", sec);
+      const firedThisTurn = state.firedTurn === state.turn && state.lastFire;
+      result.textContent = firedThisTurn ? (state.lastFire === "success" ? "✕ Success" : "• Miss") : "";
+      result.classList.toggle("success", firedThisTurn && state.lastFire === "success");
+      if (state.round === "r2") {
+        const btn = $("[data-report]", sec);
+        btn.setAttribute("aria-disabled", state.filedReport);   // stays focusable after filing
+        btn.textContent = state.filedReport ? "Report filed" : "File a report";
+        const n = state.reportTurnsLeft;
+        $("[data-report-status]", sec).textContent = !state.filedReport ? "" :
+          (state.reportReassigned ? "Case reassigned to another office. " : "") + `Response in ${n} ${n === 1 ? "turn" : "turns"}.`;
+      }
+      if (state.round === "r3") paintShop(sec);
+      announce();
+      state.fresh = new Set();
+    } else if (s === "r4") {
+      const sec = $("#screen-r4"), R = CONFIG.round4, r4 = state.r4;
+      const choosing = r4.phase === "choose";
+      const left = choosing ? R.choiceSeconds - e : 0;
+      $("[data-time]", sec).textContent = fmt(left);
+      $("[data-timebar]", sec).style.width = Math.max(0, left / R.choiceSeconds * 100) + "%";
+      $(".choices", sec).classList.toggle("locked", !choosing);
+      $$(".choice", sec).forEach(b => {
+        b.setAttribute("aria-pressed", b.dataset.choice === state.round4Choice);
+        b.setAttribute("aria-disabled", !choosing);
+      });
+      $("[data-r4-directions]", sec).hidden = !choosing;
+      if (!choosing) {
+        const play = $("[data-r4-play]", sec);
+        if (play.hidden) { play.hidden = false; consequenceShown = false; }
+        $("[data-board=player]", sec).classList.toggle("offline", state.offline);
+        $("[data-offline-tag]", sec).hidden = !state.offline;
+        paintPlayer(ui.boards.get($("[data-board=player]", sec)));
+        $("[data-r4-status]", sec).textContent = state.r4Status;
+        $("[data-lost]", sec).textContent = state.hitsThisRound;
+        $("[data-r4-credits]", sec).textContent = state.nextYearCredits;
+        $("[data-r4-customers]", sec).textContent = Math.round(state.customers * 100);
+        state.fresh = new Set();
+        if (r4Done() && !consequenceShown) {
+          consequenceShown = true;
+          const copy = COPY.r4[state.round4Choice];
+          $("[data-consequence]", sec).hidden = false;
+          $("[data-c-title]", sec).textContent = copy.title;
+          $("[data-c-body]", sec).textContent = state.round4Choice === "vendor" && owns("audit") ? copy.bodyAudit : copy.body;
+          $("[data-c-reading]", sec).textContent = copy.reading;
+          $("[data-c-reading]", sec).hidden = !copy.reading;
+          $("[data-to-results]", sec).focus();
+        }
+      }
+    }
+  };
+
+  // Query string: ?seed=123 for a reproducible game, ?speed=5 to fast-forward a dry run, ?host=1 for the instructor view.
+  const q = new URLSearchParams(location.search);
+  if (/^\d+$/.test(q.get("seed") || "")) state.seed = Number(q.get("seed"));
+  if (/^\d+(\.\d+)?$/.test(q.get("speed") || "")) state.speed = Math.min(20, Math.max(0.1, Number(q.get("speed"))));
+  if (q.get("host") === "1") { state.screen = "host"; showHost(); return; }
+
+  $("#btn-start").addEventListener("click", startGame);
+  $$("[data-brief-go]").forEach(b => b.addEventListener("click", () => startRoundNow()));
+  $$("[data-fire]").forEach(b => b.addEventListener("click", () => {
+    const sec = b.closest(".screen"), res = fire();
+    const help = $("[data-fire-help]", sec);
+    if (res === "noaim") help.textContent = "Pick a square on the attacker's grid first.";
+    else if (res === "wait") help.textContent = "One shot per turn. Wait for the attacker's next turn.";
+    else if (res === "notyet") help.textContent = "The round has not started yet.";
+    else if (res === "success") help.textContent = "Success: you hit the attacker's hidden part. It changed nothing on your board.";
+    else if (res === "miss") help.textContent = "Miss. You can fire again on the attacker's next turn.";
+    ui.render();
+  }));
+  $("[data-report]").addEventListener("click", () => { fileReport(); ui.render(); });
+  $$(".choice").forEach(b => b.addEventListener("click", () => { if (chooseR4(b.dataset.choice)) ui.render(); }));
+  $("[data-to-results]").addEventListener("click", () => toResults());
+  setInterval(tick, 1000 / Math.max(1, state.speed));
+})();
+</script>
+</body>
+</html>
