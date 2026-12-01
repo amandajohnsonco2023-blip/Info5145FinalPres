@@ -93,8 +93,9 @@ button{font:inherit;color:inherit}
 .cell.fresh{animation:flash .9s ease-out}
 @keyframes flash{0%{transform:scale(1.18)}100%{transform:scale(1)}}
 .opp .cell{cursor:pointer;background:var(--card)}
-.opp .cell.aim{outline:3px solid var(--danger);outline-offset:-4px}
-.opp .cell.aim::after{content:"◎";color:var(--danger)}
+.opp.waiting .cell:not(.miss):not(.success){cursor:not-allowed;background:#f1f4f6}
+.fire-pill{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:.35em 1em;font-weight:800;background:var(--accent);white-space:nowrap}
+.fire-pill.wait{background:#e6eaee;color:var(--muted);border-color:var(--line)}
 .opp .cell.success{background:var(--hitbg);border:2px solid var(--danger);color:var(--danger)}
 .opp .cell.success::after{content:"✕"}
 .board.offline .cell{opacity:.4;background:repeating-linear-gradient(45deg,#eef2f5 0 6px,#dfe5ea 6px 12px)}
@@ -162,15 +163,11 @@ button{font:inherit;color:inherit}
 
 /* ---------- Results ---------- */
 .reveal{font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:900;line-height:1.12;max-width:22ch;margin-top:.8rem}
-.archetype{border:3px solid var(--ink);border-radius:16px;background:var(--card);padding:1.1rem 1.4rem;margin:1rem 0}
-.archetype .label{font-size:.95rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
-.archetype .name{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:900;line-height:1.05;margin:.15em 0 .25em}
-.archetype p{font-size:1.15rem;margin:0}
 .table-wrap{overflow-x:auto}
 table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36rem}
 .hiding th,.hiding td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
-.hiding th{font-size:.88rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.tag{display:inline-block;font-size:.8rem;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:.05rem .5rem;white-space:nowrap}
+.hiding th{font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tag{display:inline-block;font-size:.9rem;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:.05rem .5rem;white-space:nowrap}
 .tag.gov{background:#effaf6}
 .debrief{padding-left:1.2em}
 .debrief li{margin-bottom:.7em}
@@ -211,9 +208,9 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
     <ol>
       <li><b>You are the grid on the left.</b> Your business is a 6&nbsp;×&nbsp;6 grid. The dark squares are its parts: 4 pieces, 2 squares each, 8 parts in all.</li>
       <li><b>The attacker fires at your grid.</b> Every few seconds it picks squares to hit. If it lands on one of your dark squares, that part is hit. It's like the old guessing game where you call out squares to sink hidden ships.</li>
-      <li><b>You can fire back once per turn.</b> The attacker hides one part somewhere on its own grid, on the right. Click a square there, then press <b>Ready to fire</b>. You'll see <b>Success</b> or <b>Miss</b>. The button says <b>Wait to fire</b> until the attacker's next turn.</li>
+      <li><b>You can fire back once per turn.</b> The attacker hides 8 parts on its own grid, on the right, just like yours. Click a square there to fire at it. You'll see <b>Success</b> or <b>Miss</b>. The sign above the grid says <b>Ready to fire</b> or <b>Wait to fire</b> until the attacker's next turn.</li>
       <li><b>The scoreboard at the top</b> compares how many of your parts were hit with how many of theirs.</li>
-      <li><b>Each round runs on a timer</b> and moves on by itself. You can't pause, go back, or get stuck. A short card before each round tells you what is new: a report you can file, a shop you can spend in, and a partner you can join.</li>
+      <li><b>Each round runs on a timer</b> and moves on by itself. You can't pause, go back, or get stuck. A short card before each round tells you what is new: a report you can file, a shop you can spend in, and an option card to pick.</li>
     </ol>
     <p><b>What the squares mean</b></p>
     <ul class="key" aria-label="What the squares mean">
@@ -242,17 +239,17 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
     <ul>
       <li>No choices this round. This is what a normal day looks like now.</li>
       <li>The attacker gets <b>3 shots every turn</b>, for 6 turns. Its accuracy, shown at the top, rises as it learns your business.</li>
-      <li>Your one move: pick a square on the attacker's grid and press <b>Ready to fire</b>. One shot per turn.</li>
+      <li>Your one move: <b>click a square on the attacker's grid to fire</b>. One shot per turn. It hides 8 parts, just like yours.</li>
     </ul>
     <div class="row"><button class="btn" data-brief-go>Start round now</button><span aria-hidden="true">Starting in <b data-brief-count>8</b>…</span></div>
   </div>
   <div class="score">
     <div class="tile you"><span class="k">Your parts hit</span><span class="v"><span data-lost>0</span> <small>of 8</small></span></div>
     <span class="vs" aria-hidden="true">vs</span>
-    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 1</small></span></div>
+    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 8</small></span></div>
     <p class="total">All rounds so far: <b data-total-you>0</b> of your parts hit, <b data-total-them>0</b> of theirs.</p>
   </div>
-  <p class="hint" data-hint>Watch your parts get hit. Once per turn, pick a square on the attacker's grid and fire.</p>
+  <p class="hint" data-hint>Watch your parts get hit. Once per turn, click a square on the attacker's grid to fire.</p>
   <div class="layout">
     <div class="panel">
       <h3>Your business</h3>
@@ -261,14 +258,14 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
     </div>
     <div class="panel">
       <div class="opp-head">
-        <h3>Attacker's grid <span class="src">one part is hidden here</span></h3>
+        <h3>Attacker's grid <span class="src">8 parts are hidden here</span></h3>
         <div class="fire-row">
-          <button class="btn" data-fire>Ready to fire</button>
+          <span class="fire-pill wait" data-fire>○ Wait to fire</span>
           <p class="fire-result" data-fire-result aria-live="polite"></p>
         </div>
       </div>
       <div class="board opp" data-board="opp" role="group" aria-label="Attacker's grid. Arrow keys to move, Enter to pick a square."></div>
-      <p class="fire-help small" data-fire-help>Pick a square, then fire.</p>
+      <p class="fire-help small" data-fire-help>Click a square to fire. One shot per turn.</p>
     </div>
   </div>
 </section>
@@ -291,7 +288,7 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
   <div class="score">
     <div class="tile you"><span class="k">Your parts hit</span><span class="v"><span data-lost>0</span> <small>of 8</small></span></div>
     <span class="vs" aria-hidden="true">vs</span>
-    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 1</small></span></div>
+    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 8</small></span></div>
     <p class="total">All rounds so far: <b data-total-you>0</b> of your parts hit, <b data-total-them>0</b> of theirs.</p>
   </div>
   <p class="hint" data-hint>File the report if you want. You can still fire once per turn.</p>
@@ -307,14 +304,14 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
     </div>
     <div class="panel">
       <div class="opp-head">
-        <h3>Attacker's grid <span class="src">one part is hidden here</span></h3>
+        <h3>Attacker's grid <span class="src">8 parts are hidden here</span></h3>
         <div class="fire-row">
-          <button class="btn" data-fire>Ready to fire</button>
+          <span class="fire-pill wait" data-fire>○ Wait to fire</span>
           <p class="fire-result" data-fire-result aria-live="polite"></p>
         </div>
       </div>
       <div class="board opp" data-board="opp" role="group" aria-label="Attacker's grid. Arrow keys to move, Enter to pick a square."></div>
-      <p class="fire-help small" data-fire-help>Pick a square, then fire.</p>
+      <p class="fire-help small" data-fire-help>Click a square to fire. One shot per turn.</p>
     </div>
   </div>
 </section>
@@ -338,7 +335,7 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
   <div class="score">
     <div class="tile you"><span class="k">Your parts hit</span><span class="v"><span data-lost>0</span> <small>of 8</small></span></div>
     <span class="vs" aria-hidden="true">vs</span>
-    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 1</small></span></div>
+    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-opp-hits>0</span> <small>of 8</small></span></div>
     <p class="total">All rounds so far: <b data-total-you>0</b> of your parts hit, <b data-total-them>0</b> of theirs.</p>
   </div>
   <p class="hint" data-hint data-never>Spend your credits in the shop. Cards work from the next attacker turn.</p>
@@ -355,14 +352,14 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
     </div>
     <div class="panel">
       <div class="opp-head">
-        <h3>Attacker's grid <span class="src">one part is hidden here</span></h3>
+        <h3>Attacker's grid <span class="src">8 parts are hidden here</span></h3>
         <div class="fire-row">
-          <button class="btn" data-fire>Ready to fire</button>
+          <span class="fire-pill wait" data-fire>○ Wait to fire</span>
           <p class="fire-result" data-fire-result aria-live="polite"></p>
         </div>
       </div>
       <div class="board opp" data-board="opp" role="group" aria-label="Attacker's grid. Arrow keys to move, Enter to pick a square."></div>
-      <p class="fire-help small" data-fire-help>Pick a square, then fire.</p>
+      <p class="fire-help small" data-fire-help>Click a square to fire. One shot per turn.</p>
     </div>
   </div>
 </section>
@@ -371,19 +368,19 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
 <!-- ================= 5. ROUND 4 ================= -->
 <section id="screen-r4" class="screen" hidden data-screen="r4" aria-labelledby="r4-title">
   <header class="round-head">
-    <h2 id="r4-title" tabindex="-1">Round 4 · Find someone to stand with</h2>
+    <h2 id="r4-title" tabindex="-1">Round 4</h2>
     <div class="meters"><span><span aria-hidden="true">⏱ </span><span class="visually-hidden">Time to choose </span><span data-time>0:20</span></span></div>
   </header>
   <div class="timebar" aria-hidden="true"><span data-timebar></span></div>
   <div class="briefing" data-r4-directions>
-    <h3>Pick one partner. It takes effect immediately.</h3>
+    <h3>Pick an option card below. It takes effect immediately.</h3>
     <ul>
       <li>A fresh board, and next year's budget: <b>6 credits</b>.</li>
       <li>Pick exactly one card below. You cannot change your mind.</li>
       <li>If you do not pick before the timer runs out, you stand alone.</li>
     </ul>
   </div>
-  <div class="choices" role="group" aria-label="Choose one partner">
+  <div class="choices" role="group" aria-label="Choose one option">
     <button class="choice" data-choice="vendor" aria-pressed="false"><h3>Join a shared security vendor</h3><p>Pooled defence at a price you can afford.</p></button>
     <button class="choice" data-choice="platform" aria-pressed="false"><h3>Move behind a large platform</h3><p>The platform handles security. You handle customers.</p></button>
     <button class="choice" data-choice="offline" aria-pressed="false"><h3>Go offline</h3><p>They cannot hit what is not connected.</p></button>
@@ -427,16 +424,10 @@ table.hiding{border-collapse:collapse;width:100%;font-size:.98rem;min-width:36re
   <div class="score" style="margin-top:1rem">
     <div class="tile you"><span class="k">Your parts hit, all rounds</span><span class="v"><span data-res-you>0</span> <small>of 32</small></span></div>
     <span class="vs" aria-hidden="true">vs</span>
-    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-res-them>0</span> <small>of 3</small></span></div>
+    <div class="tile them"><span class="k">Attacker parts hit</span><span class="v"><span data-res-them>0</span> <small>of 32</small></span></div>
   </div>
 
   <div class="stats" data-res-stats></div>
-
-  <div class="archetype">
-    <div class="label">Your archetype</div>
-    <div class="name" data-arch-name></div>
-    <p data-arch-line></p>
-  </div>
 
   <div class="panel">
     <h3>What the shop was hiding</h3>
@@ -513,7 +504,7 @@ const CONFIG = {
     noOwnerSocPenalty: 0.05,        // Agentic SOC with nobody owning it (brief: 0.10, see README)
     governanceAccuracyCut: 0.03     // each governance card: attacker accuracy -3 points
   },
-  attackerPartsPerRound: 1,         // what the student can hit on the attacker's grid
+  // The attacker hides the same pieces you have (playerShips): 8 parts a round, 32 in all.
   credits: 6,
   // The shop. Tools block shots per turn, but only once "owner" is bought.
   shop: [
@@ -525,7 +516,7 @@ const CONFIG = {
   governanceMultiplier: true,       // false: tools always work (the naive version, for class)
   legalResponseTurns: 3,            // never resolves inside the round, by design
   round4: {
-    choiceSeconds: 20,              // time to pick a partner
+    choiceSeconds: 20,              // time to pick an option card
     stepSeconds: 1,                 // pacing of the scripted consequence (3 steps)
     readSeconds: 6,                 // consequence card on screen before results
     vendorSafeTurns: 2,
@@ -643,7 +634,7 @@ const state = {
   board: [],                 // your grid: [{ship, hit, miss, blocked}]
   opp: [],                   // attacker's grid: [{fired, success}]
   oppTargets: [],            // where the attacker's hidden parts are this round
-  aim: -1, firedTurn: -1, lastFire: null,
+  firedTurn: -1, lastFire: null,
   oppHitsThisRound: 0, oppHitsTotal: 0,
   expectedHits: 0, hitsThisRound: 0,
   cellsLost: 0,              // all rounds
@@ -778,21 +769,16 @@ function attackerTurn() {
 
 /* ---------- firing back at the attacker's grid ---------- */
 function canFireNow() { return ROUNDS.includes(state.screen) && state.firedTurn !== state.turn && state.turn < CONFIG.turnsPerRound; }
-function pickAim(i) {
-  if (!state.opp[i] || state.opp[i].fired) return "already";
-  state.aim = i;
-  return "ok";
-}
-function fire() {
+// Clicking a square on the attacker's grid fires at it straight away, once per turn.
+function fireAt(i) {
   if (state.screen === "brief") return "notyet";
   if (!ROUNDS.includes(state.screen)) return "ignored";
-  if (!canFireNow()) return "wait";
-  if (state.aim < 0) return "noaim";
-  const i = state.aim, c = state.opp[i];
+  const c = state.opp[i];
+  if (!c) return "ignored";
   if (c.fired) return "already";
+  if (!canFireNow()) return "wait";
   c.fired = true;
   state.firedTurn = state.turn;
-  state.aim = -1;
   if (state.oppTargets.includes(i)) {
     c.success = true;
     state.oppHitsThisRound++; state.oppHitsTotal++;
@@ -887,8 +873,8 @@ function startRound(round) {
   state.turn = 0;
   state.board = placeShips(round);
   state.opp = Array.from({ length: CELLS }, () => ({ fired: false, success: false }));
-  state.oppTargets = shuffled(Array.from({ length: CELLS }, (_, i) => i), rngFor(round, "opp")).slice(0, CONFIG.attackerPartsPerRound);
-  state.aim = -1; state.firedTurn = -1; state.lastFire = null;
+  state.oppTargets = placeShips(round + "-attacker").map((c, i) => c.ship ? i : -1).filter(i => i >= 0);
+  state.firedTurn = -1; state.lastFire = null;
   state.oppHitsThisRound = 0;
   state.expectedHits = 0;
   state.hitsThisRound = 0;
@@ -977,10 +963,13 @@ if (typeof document !== "undefined") (function () {
       if (!b) return;
       btns.forEach(x => x.tabIndex = -1); b.tabIndex = 0;
       const sec = container.closest(".screen");
-      const res = pickAim(Number(b.dataset.i));
-      $("[data-fire-help]", sec).textContent = res === "already" ? "You already fired there. Pick another square."
-        : canFireNow() ? `Aiming at ${rc(Number(b.dataset.i)).toLowerCase()}. Press Ready to fire.`
-        : "Aim set. You can fire on the attacker's next turn.";
+      const res = fireAt(Number(b.dataset.i));
+      const help = $("[data-fire-help]", sec);
+      if (res === "already") help.textContent = "You already fired there. Pick another square.";
+      else if (res === "wait") help.textContent = "One shot per turn. Wait for the attacker's next turn.";
+      else if (res === "notyet") help.textContent = "The round has not started yet.";
+      else if (res === "success") help.textContent = "Success: you hit one of the attacker's parts. It changed nothing on your board.";
+      else if (res === "miss") help.textContent = "Miss. You can fire again on the attacker's next turn.";
       ui.render();
     });
     ui.boards.set(container, btns);
@@ -1000,8 +989,8 @@ if (typeof document !== "undefined") (function () {
   function paintOpp(btns) {
     state.opp.forEach((c, i) => {
       const b = btns[i];
-      b.className = "cell" + (c.success ? " success" : c.fired ? " miss" : i === state.aim ? " aim" : "");
-      const word = c.success ? "you hit the attacker" : c.fired ? "you missed" : i === state.aim ? "aimed" : "not fired at";
+      b.className = "cell" + (c.success ? " success" : c.fired ? " miss" : "");
+      const word = c.success ? "you hit the attacker" : c.fired ? "you missed" : "not fired at, press Enter to fire";
       b.setAttribute("aria-label", `${rc(i)}, ${word}`);
     });
   }
@@ -1062,10 +1051,6 @@ if (typeof document !== "undefined") (function () {
     stat("Spent on governance", `${spent("gov")} cr`);
     stat("Round 4", r4name, r4cost);
 
-    const a = COPY.archetypes[archetype()];
-    $("[data-arch-name]", sec).textContent = a.name;
-    $("[data-arch-line]", sec).textContent = a.line;
-
     const tbody = $("[data-res-table]", sec);
     tbody.innerHTML = "";
     CONFIG.shop.forEach(card => {
@@ -1099,7 +1084,7 @@ if (typeof document !== "undefined") (function () {
       offline: "Going offline moved the risk onto your revenue.",
       none: "Standing alone left the risk where it was."
     }[state.round4Choice];
-    line(moved + " None of the three partners removed the risk. Each moved it somewhere else.", "Chen et al., 2026");
+    line(moved + " None of the three options removed the risk. Each moved it somewhere else.", "Chen et al., 2026");
   }
 
   /* ---- instructor view ---- */
@@ -1149,7 +1134,7 @@ if (typeof document !== "undefined") (function () {
       $("[data-briefing]", sec).hidden = screen !== "brief";
       $("[data-hint]", sec).hidden = screen === "brief" || $("[data-hint]", sec).hasAttribute("data-never");
       $("[data-fire-result]", sec).textContent = "";
-      $("[data-fire-help]", sec).textContent = "Pick a square, then fire.";
+      $("[data-fire-help]", sec).textContent = "Click a square to fire. One shot per turn.";
       if (roundScreen === "r3") buildShop(sec);
       if (screen === "brief") focusEl = $("[data-brief-title]", sec);
     }
@@ -1180,11 +1165,12 @@ if (typeof document !== "undefined") (function () {
       $("[data-total-them]", sec).textContent = state.oppHitsTotal;
       paintPlayer(ui.boards.get($("[data-board=player]", sec)));
       paintOpp(ui.boards.get($("[data-board=opp]", sec)));
-      // Fire button: "Ready to fire" or "Wait to fire", then a Success / Miss result.
+      // Status switches by itself: "Ready to fire" or "Wait to fire", then a Success / Miss result.
       const ready = s !== "brief" && canFireNow();
-      const fireBtn = $("[data-fire]", sec);
-      fireBtn.textContent = ready ? "Ready to fire" : "Wait to fire";
-      fireBtn.setAttribute("aria-disabled", !ready);
+      const pill = $("[data-fire]", sec);
+      pill.textContent = ready ? "● Ready to fire" : "○ Wait to fire";
+      pill.classList.toggle("wait", !ready);
+      $("[data-board=opp]", sec).classList.toggle("waiting", !ready);
       const result = $("[data-fire-result]", sec);
       const firedThisTurn = state.firedTurn === state.turn && state.lastFire;
       result.textContent = firedThisTurn ? (state.lastFire === "success" ? "✕ Success" : "• Miss") : "";
@@ -1245,16 +1231,6 @@ if (typeof document !== "undefined") (function () {
 
   $("#btn-start").addEventListener("click", startGame);
   $$("[data-brief-go]").forEach(b => b.addEventListener("click", () => startRoundNow()));
-  $$("[data-fire]").forEach(b => b.addEventListener("click", () => {
-    const sec = b.closest(".screen"), res = fire();
-    const help = $("[data-fire-help]", sec);
-    if (res === "noaim") help.textContent = "Pick a square on the attacker's grid first.";
-    else if (res === "wait") help.textContent = "One shot per turn. Wait for the attacker's next turn.";
-    else if (res === "notyet") help.textContent = "The round has not started yet.";
-    else if (res === "success") help.textContent = "Success: you hit the attacker's hidden part. It changed nothing on your board.";
-    else if (res === "miss") help.textContent = "Miss. You can fire again on the attacker's next turn.";
-    ui.render();
-  }));
   $("[data-report]").addEventListener("click", () => { fileReport(); ui.render(); });
   $$(".choice").forEach(b => b.addEventListener("click", () => { if (chooseR4(b.dataset.choice)) ui.render(); }));
   $("[data-to-results]").addEventListener("click", () => toResults());
